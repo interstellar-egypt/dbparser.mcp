@@ -100,6 +100,22 @@ The six dbparser tools then show in a new chat's tools menu. If they don't,
 the server's log is `~/Library/Logs/Claude/mcp-server-dbparser.log` on macOS
 (`%APPDATA%\Claude\logs` on Windows).
 
+## Protocol versions supported
+
+The server speaks MCP through [mcptools](https://posit-dev.github.io/mcptools/)
+1.0.3, which negotiates protocol versions 2024-11-05, 2025-03-26, 2025-06-18
+and 2025-11-25. A client that asks for any other version gets 2025-11-25.
+
+Clients tested:
+
+- **Claude Code 2.1.332** (30 Nov 2026). It first sends a `server/discover`
+  probe for protocol 2026-07-28. The server answers "Method not found", and
+  Claude Code falls back to `initialize` at 2025-11-25. It then lists the
+  six tools and calls them normally.
+- **Claude Desktop** on macOS (last connected 25 Nov 2026). Its log shows
+  that it connected and called the tools. It does not record which protocol
+  version was negotiated.
+
 ## A walk-through
 
 Ask in plain words; the assistant picks the tools. For example:
@@ -189,6 +205,23 @@ new session. Restarting the client frees the memory.
 - **ChatGPT:** ChatGPT connects to MCP servers over HTTPS (or through
   OpenAI's Secure MCP Tunnel), not to a local stdio server, so this package
   does not work with it.
+
+## Support and updates
+
+dbparser.mcp is maintained by [Interstellar](https://interstellar-egypt.com),
+the team behind dbparser.
+
+> **Try DrugVerse Scope.** Built on dbparser by the same team: one page per drug or
+> gene, with its mechanism, where it is approved (Health Canada, FDA), its indications
+> and safety signals, and the source and version on every section. Free Community
+> account: https://interstellar-egypt.com/signup · Research use only.
+
+Stay updated:
+
+- **Releases:** on GitHub, Watch → Custom → Releases.
+- **Announcements and questions:**
+  https://github.com/ropensci/dbparser/discussions
+- **Interstellar:** https://interstellar-egypt.com
 
 ## Licence
 
